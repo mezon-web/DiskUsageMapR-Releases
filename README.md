@@ -12,7 +12,7 @@
 
 画面はすべて架空データです。
 
-## 使い始める
+## 起動方法
 
 1. [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0) が入っていなければ、Microsoftの「.NET Desktop Runtime」からWindows x64版を導入します。
 2. 上の `DiskUsageMapR-v0.3.10.zip` を保存して、書き込み可能な場所に展開します。
