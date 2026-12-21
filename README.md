@@ -1,12 +1,12 @@
 # DiskUsageMapR
 
-開発・発行　Mezon-R　© 2026 Mezon-R
-
 ヒートマップ・アイシクル・サンバーストでディスク使用量を確認できるWindowsアプリです。画面では「ディスク使用量マップ」と案内します。フォルダーの奥へ進み、容量の大きい場所を調べられます。日本語UI・オフライン動作。
 
-**[最新版をダウンロード（v0.3.10・Windows x64・ZIP）](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.10/DiskUsageMapR-v0.3.10.zip)**
+**[本体をダウンロード](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.10/DiskUsageMapR-v0.3.10.zip)**　｜　v0.3.10・Windows 11 x64・ZIP・約782 KB
 
-[更新内容](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/tag/v0.3.10) · [変更履歴](CHANGELOG.md) · [過去のリリース](https://github.com/mezon-web/DiskUsageMapR-Releases/releases)
+[照合方法](DOWNLOAD.md)　｜　[更新内容](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/tag/v0.3.10)　｜　[変更履歴](CHANGELOG.md)　｜　[リリース一覧](https://github.com/mezon-web/DiskUsageMapR-Releases/releases)　｜　[SHA-256](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.10/DiskUsageMapR-v0.3.10.zip.sha256.txt)
+
+[.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0) が必要です。ランタイムは同梱していません。
 
 ![DiskUsageMapRのサンバースト画面例。大きな動画フォルダーを選び、右にその内訳を表示しています。](images/sunburst.png)
 
@@ -14,8 +14,8 @@
 
 ## 使い始める
 
-1. Windows 11 x64で、**.NET 10 Desktop Runtime x64**を用意します。[Microsoftのダウンロードページ](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0) の「.NET Desktop Runtime」を選んでください。
-2. 上の「最新版をダウンロード」から `DiskUsageMapR-v0.3.10.zip` を取得して展開します。
+1. [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0) が入っていなければ、Microsoftの「.NET Desktop Runtime」からWindows x64版を導入します。
+2. 上の `DiskUsageMapR-v0.3.10.zip` を保存して、書き込み可能な場所に展開します。
 3. 展開された `DiskUsageMapR-v0.3.10` フォルダー内の `DiskUsageMapR.exe` を起動し、フォルダーやドライブを選んで「スキャン」。エクスプローラーからフォルダーまたはドライブ1件をドロップしても開始できます。
 
 ランタイム非同梱の単一EXEです。ZIPにはEXEと日本語の「使い方.html」が入っています。使い方は、サンバーストの画面例と基本の3手順から読めるHTMLです。[使い方HTMLを単体で保存](https://github.com/mezon-web/DiskUsageMapR-Releases/raw/refs/heads/main/manual.html)して、オフラインでも読めます。インストーラーや常駐サービスはありません。
@@ -45,9 +45,10 @@
 
 ## 設定と更新
 
-空き領域の表示・容量基準・表示方式・ダブルクリック操作などの設定を、`DiskUsageMapR.exe` と同じフォルダーの `UserData\DiskUsageMapR.settings.json` に保存します。
+v0.3.10から、表示方式・容量基準・ダブルクリック操作などの設定を起動用EXEの隣の`UserData\DiskUsageMapR.settings.json`に保存します。
 
-**v0.3.9以前からの更新時は初期設定で起動します。** 旧設定ファイルは読み込まず、そのまま残します。次回の更新で設定を引き継ぐには、アプリを終了し、`UserData` フォルダーごと新しい EXE の隣へコピーしてください。
+- **v0.3.9以前からの更新**　旧保存先のデータはそのまま残ります。自動移行は行わず、初期状態で起動します。
+- **v0.3.10から次の版への更新**　アプリを終了し、`UserData` をフォルダーごと新しいEXEの隣にコピーしてください。
 
 ## 3つの表示方式
 
@@ -64,8 +65,6 @@
 
 </details>
 
-[今回の変更と使い方](RELEASE.md)
-
 ## ネットワーク共有とフォルダー使用量
 
 - `\\NAS\共有\フォルダー` の直接入力・フォルダー選択・ドロップで開始できます。割り当て済みネットワークドライブも選択一覧に表示します。
@@ -78,7 +77,8 @@
 
 Windows SMB共有で検査しています。実NAS、Samba固有の挙動、DFS、WebDAV、NFS、別ユーザー認証は未検証です。サーバーが返す割り当て量は、NAS内部の圧縮・重複排除・RAID等を反映した実消費量とは限りません。
 
-## 「システム・未分類」の内訳
+<details>
+<summary>「システム・未分類」の内訳を調べる</summary>
 
 ![架空データによるシステム領域の内訳の画面例](images/system-space.png)
 
@@ -87,6 +87,8 @@ Windows SMB共有で検査しています。実NAS、Samba固有の挙動、DFS�
 固定NTFSドライブ全体の計測が対象で、通常は［管理者でスキャン］をONにすると詳しく取得できます。通常のファイル側へ計上済みの容量は差し引き、判別できない残りは「その他・未分類」に保持します。「復元ポイントなど」はSystem Volume Information全体で、すべてが復元ポイントとは限りません。内訳は説明用で、削除などのファイル操作はできません。
 
 権限不足・出力形式・計測時点の差によっては一部を分類できません。日本語Windowsで実測しており、英語Windows実環境と他の言語での取得は未検証です。
+
+</details>
 
 ## OneDrive
 
@@ -100,10 +102,14 @@ OneDrive実環境では読み取り専用のスキャンを確認しています
 
 このリポジトリでは配布物と利用案内を公開しています。
 
-- アプリ本体はRelease Assetsの **`DiskUsageMapR-vX.Y.Z.zip`** です。
-- **`DiskUsageMapR-vX.Y.Z.zip.sha256.txt`** は、そのZIP専用のSHA-256です。照合方法は [DOWNLOAD.md](DOWNLOAD.md) を参照してください。
+- 本体は `DiskUsageMapR-v0.3.10.zip` です。
+- 同じ名前に `.sha256.txt` を付けたファイルで [SHA-256を照合](DOWNLOAD.md) できます。
 - GitHubが自動生成する **「Source code (zip)」「Source code (tar.gz)」は、この公開資料リポジトリの内容**です。アプリ本体やアプリのソースコードではありません。
 
 [最新版の配布内容](RELEASE.md)
+
+## クレジット
+
+開発・発行　Mezon-R　｜　© 2026 Mezon-R
 
 <!-- 配布案内の更新手順: 実行用Assetは版番号付きのため、次回リリース公開時にREADMEの版番号・直リンク・展開先名を新しいAssetに合わせて更新する。更新内容・過去バージョンへのリンクを残し、匿名のHEADリクエスト等で直リンクの到達先を確認する。GitHub Actionsは使用しない。 -->

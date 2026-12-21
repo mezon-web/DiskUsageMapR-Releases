@@ -1,15 +1,24 @@
 # DiskUsageMapR v0.3.10
 
-## 設定の保存先を変更しました
+ディスクの空き領域の表示やダブルクリック時の動作など、容量マップの設定の保存先を変更しました。
 
-空き領域の表示・容量基準・表示方式・ダブルクリック操作などの設定を、`DiskUsageMapR.exe` と同じフォルダーの `UserData\DiskUsageMapR.settings.json` に保存します。
+**[本体をダウンロード](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.10/DiskUsageMapR-v0.3.10.zip)**　｜　v0.3.10・Windows 11 x64・ZIP・約782 KB
 
-**旧版からの更新時は初期設定で起動します。** 旧設定ファイルは読み込まず、そのまま残します。 今後、この版の設定を引き継ぐには、アプリを終了し、`UserData` フォルダーごと新しい EXE の隣へコピーしてください。
+[照合方法](https://github.com/mezon-web/DiskUsageMapR-Releases/blob/v0.3.10/DOWNLOAD.md)　｜　[製品紹介](https://github.com/mezon-web/DiskUsageMapR-Releases#readme)　｜　[SHA-256](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.10/DiskUsageMapR-v0.3.10.zip.sha256.txt)
 
-## ダウンロード
+## 保存先の変更と引き継ぎ
 
-Windows 11 x64 と .NET 10 Desktop Runtime x64 が必要です。[配布 ZIP](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.10/DiskUsageMapR-v0.3.10.zip) を展開し、DiskUsageMapR.exe を起動してください。使い方.html は EXE と同じフォルダーに置いてください。
+v0.3.10から、表示方式・容量基準・ダブルクリック操作などの設定を起動用EXEの隣の`UserData\DiskUsageMapR.settings.json`に保存します。
 
-[SHA-256 の照合方法](https://github.com/mezon-web/DiskUsageMapR-Releases/blob/v0.3.10/DOWNLOAD.md)
+- **v0.3.9以前からの更新**　旧保存先のデータはそのまま残ります。自動移行は行わず、初期状態で起動します。
+- **v0.3.10から次の版への更新**　アプリを終了し、`UserData` をフォルダーごと新しいEXEの隣にコピーしてください。
 
-開発・発行　Mezon-R　© 2026 Mezon-R
+## 動作環境と起動
+
+[.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0) が必要です。ランタイムは同梱していません。
+
+`DiskUsageMapR-v0.3.10.zip` を書き込み可能な新しいフォルダーにすべて展開し、`DiskUsageMapR.exe` を起動してください。`使い方.html` はEXEと同じ場所に置いてください。
+
+---
+
+開発・発行　Mezon-R　｜　© 2026 Mezon-R
