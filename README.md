@@ -2,9 +2,9 @@
 
 ヒートマップ・アイシクル・サンバーストでディスク使用量を確認できるWindowsアプリです。画面では「ディスク使用量マップ」と案内します。フォルダーの奥へ進み、容量の大きい場所を調べられます。日本語UI・オフライン動作。
 
-**[本体をダウンロード](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.10/DiskUsageMapR-v0.3.10.zip)**　｜　v0.3.10・Windows 11 x64・ZIP・約782 KB
+**[本体をダウンロード](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.11/DiskUsageMapR-v0.3.11.zip)**　｜　v0.3.11・Windows 11 x64・ZIP・約783 KB
 
-[照合方法](DOWNLOAD.md)　｜　[更新内容](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/tag/v0.3.10)　｜　[変更履歴](CHANGELOG.md)　｜　[リリース一覧](https://github.com/mezon-web/DiskUsageMapR-Releases/releases)　｜　[SHA-256](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.10/DiskUsageMapR-v0.3.10.zip.sha256.txt)
+[照合方法](DOWNLOAD.md)　｜　[更新内容](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/tag/v0.3.11)　｜　[変更履歴](CHANGELOG.md)　｜　[リリース一覧](https://github.com/mezon-web/DiskUsageMapR-Releases/releases)　｜　[SHA-256](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.11/DiskUsageMapR-v0.3.11.zip.sha256.txt)
 
 [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0) が必要です。ランタイムは同梱していません。
 
@@ -15,8 +15,8 @@
 ## 起動方法
 
 1. [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0) が入っていなければ、Microsoftの「.NET Desktop Runtime」からWindows x64版を導入します。
-2. 上の `DiskUsageMapR-v0.3.10.zip` を保存して、書き込み可能な場所に展開します。
-3. 展開された `DiskUsageMapR-v0.3.10` フォルダー内の `DiskUsageMapR.exe` を起動し、フォルダーやドライブを選んで「スキャン」。エクスプローラーからフォルダーまたはドライブ1件をドロップしても開始できます。
+2. 上の `DiskUsageMapR-v0.3.11.zip` を保存して、書き込み可能な場所に展開します。
+3. 展開された `DiskUsageMapR-v0.3.11` フォルダー内の `DiskUsageMapR.exe` を起動し、フォルダーやドライブを選んで「スキャン」。エクスプローラーからフォルダーまたはドライブ1件をドロップしても開始できます。
 
 ランタイム非同梱の単一EXEです。ZIPにはEXEと日本語の「使い方.html」が入っています。使い方は、サンバーストの画面例と基本の3手順から読めるHTMLです。[使い方HTMLを単体で保存](https://github.com/mezon-web/DiskUsageMapR-Releases/raw/refs/heads/main/manual.html)して、オフラインでも読めます。インストーラーや常駐サービスはありません。
 
@@ -24,10 +24,11 @@
 
 ## できること
 
+- サンバーストの中央の円やアイシクルの最上段をクリックすると、階層を移動せずに表示中のフォルダーやドライブを選択できます。右クリックすると、その項目を選択して操作メニューを開きます。
 - ヒートマップ／アイシクル／サンバーストのタブで表示方式を切替。現在階層・選択・内訳を保ち、再スキャンせず切り替えられます。ヒートマップは大きい割合ほど暖色、新2方式は枝ごとに同系色で表示します。
 - クリックで選択、右の内訳で直下のフォルダー・ファイルを確認。ファイル数の行から詳細を開けます。
 - 一覧で選んだ項目が見えるところまで親フォルダーを自動で分割し、マップに選択を表示します。一覧の対象やスクロール位置は保ちます。
-- 「中を見る」で階層移動。「分割／展開」で選んだ枝を開閉。ダブルクリックの初期値はヒートマップが分割、新2方式が「この中へ」です。
+- 「この中へ」で階層移動。「分割／展開」で選んだ枝を開閉。ダブルクリックの初期値はヒートマップが分割、新2方式が「この中へ」です。
 - アイシクルは初期10階層、サンバーストは初期3階層。メイン画面の［階層］、またはCtrl＋ホイール上／下で1～10段を変更でき、方式ごとに独立して保存します。ヒートマップでは変更しません。
 - ［操作設定］に3方式すべてのダブルクリック動作と、新2方式それぞれの階層数を表示。現在選んでいない方式の設定も変更できます。
 - 図と右の詳細欄の境界を左右にドラッグして、幅を調整できます。
@@ -48,7 +49,7 @@
 v0.3.10から、表示方式・容量基準・ダブルクリック操作などの設定を起動用EXEの隣の`UserData\DiskUsageMapR.settings.json`に保存します。
 
 - **v0.3.9以前からの更新**　旧保存先のデータはそのまま残ります。自動移行は行わず、初期状態で起動します。
-- **v0.3.10から次の版への更新**　アプリを終了し、`UserData` をフォルダーごと新しいEXEの隣にコピーしてください。
+- **v0.3.10の設定を引き継ぐ場合**　アプリを終了し、`UserData` をフォルダーごと新しいEXEの隣にコピーしてください。
 
 ## 3つの表示方式
 
@@ -102,7 +103,7 @@ OneDrive実環境では読み取り専用のスキャンを確認しています
 
 このリポジトリでは配布物と利用案内を公開しています。
 
-- 本体は `DiskUsageMapR-v0.3.10.zip` です。
+- 本体は `DiskUsageMapR-v0.3.11.zip` です。
 - 同じ名前に `.sha256.txt` を付けたファイルで [SHA-256を照合](DOWNLOAD.md) できます。
 - GitHubが自動生成する **「Source code (zip)」「Source code (tar.gz)」は、この公開資料リポジトリの内容**です。アプリ本体やアプリのソースコードではありません。
 
