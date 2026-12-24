@@ -1,10 +1,10 @@
-# DiskUsageMapR
+# DiskUsageMapR　<sub><sup>[👏 Web拍手を送る](https://script.google.com/macros/s/AKfycbwu87NOfI1D063CgzvcfWmPQ9T2pOKdOXh_JVX5nop_zGRQxTA-IVnkT5i3uCxl1rCQSg/exec?app=RGlza1VzYWdlTWFwUg)</sup></sub>
 
 ヒートマップ・アイシクル・サンバーストでディスク使用量を確認できるWindowsアプリです。画面では「ディスク使用量マップ」と案内します。フォルダーの奥へ進み、容量の大きい場所を調べられます。日本語UI・オフライン動作。
 
 **[本体をダウンロード](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.11/DiskUsageMapR-v0.3.11.zip)**　｜　v0.3.11・Windows 11 x64・ZIP・約783 KB
 
-[照合方法](DOWNLOAD.md)　｜　[更新内容](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/tag/v0.3.11)　｜　[変更履歴](CHANGELOG.md)　｜　[リリース一覧](https://github.com/mezon-web/DiskUsageMapR-Releases/releases)　｜　[SHA-256](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.11/DiskUsageMapR-v0.3.11.zip.sha256.txt)
+<sup>[照合方法](DOWNLOAD.md)　｜　[更新内容](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/tag/v0.3.11)　｜　[変更履歴](CHANGELOG.md)　｜　[リリース一覧](https://github.com/mezon-web/DiskUsageMapR-Releases/releases)　｜　[SHA-256](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.11/DiskUsageMapR-v0.3.11.zip.sha256.txt)</sup>
 
 [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0) が必要です。ランタイムは同梱していません。
 
