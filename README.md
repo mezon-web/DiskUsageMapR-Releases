@@ -2,9 +2,9 @@
 
 ヒートマップ・アイシクル・サンバーストでディスク使用量を確認できるWindowsアプリです。画面では「ディスク使用量マップ」と案内します。フォルダーの奥へ進み、容量の大きい場所を調べられます。日本語UI・オフライン動作。
 
-**[本体をダウンロード](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.11/DiskUsageMapR-v0.3.11.zip)**　｜　v0.3.11・Windows 11 x64・ZIP・約783 KB
+**[本体をダウンロード](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.12/DiskUsageMapR-v0.3.12.zip)**　｜　v0.3.12・Windows 11 x64・ZIP・約786 KB
 
-<sup>[照合方法](DOWNLOAD.md)　｜　[更新内容](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/tag/v0.3.11)　｜　[変更履歴](CHANGELOG.md)　｜　[リリース一覧](https://github.com/mezon-web/DiskUsageMapR-Releases/releases)　｜　[SHA-256](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.11/DiskUsageMapR-v0.3.11.zip.sha256.txt)</sup>
+<sup>[照合方法](DOWNLOAD.md)　｜　[更新内容](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/tag/v0.3.12)　｜　[変更履歴](CHANGELOG.md)　｜　[リリース一覧](https://github.com/mezon-web/DiskUsageMapR-Releases/releases)　｜　[SHA-256](https://github.com/mezon-web/DiskUsageMapR-Releases/releases/download/v0.3.12/DiskUsageMapR-v0.3.12.zip.sha256.txt)</sup>
 
 [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0) が必要です。ランタイムは同梱していません。
 
@@ -15,8 +15,8 @@
 ## 起動方法
 
 1. [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0) が入っていなければ、Microsoftの「.NET Desktop Runtime」からWindows x64版を導入します。
-2. 上の `DiskUsageMapR-v0.3.11.zip` を保存して、書き込み可能な場所に展開します。
-3. 展開された `DiskUsageMapR-v0.3.11` フォルダー内の `DiskUsageMapR.exe` を起動し、フォルダーやドライブを選んで「スキャン」。エクスプローラーからフォルダーまたはドライブ1件をドロップしても開始できます。
+2. 上の `DiskUsageMapR-v0.3.12.zip` を保存して、書き込み可能な場所に展開します。
+3. 展開された `DiskUsageMapR-v0.3.12` フォルダー内の `DiskUsageMapR.exe` を起動し、フォルダーやドライブを選んで「スキャン」。エクスプローラーからフォルダーまたはドライブ1件をドロップしても開始できます。
 
 ランタイム非同梱の単一EXEです。ZIPにはEXEと日本語の「使い方.html」が入っています。使い方は、サンバーストの画面例と基本の3手順から読めるHTMLです。[使い方HTMLを単体で保存](https://github.com/mezon-web/DiskUsageMapR-Releases/raw/refs/heads/main/manual.html)して、オフラインでも読めます。インストーラーや常駐サービスはありません。
 
@@ -35,21 +35,23 @@
 - パンくず・戻る／進む・マウスのサイドボタンで移動し、選択・分割・内訳の対象を復元。
 - 空き領域の表示切替、ディスク上のサイズ／通常のファイルサイズ切替。空き表示は初回OFFです。変更した設定は再起動後も引き継ぎます。
 - 対応するローカル固定NTFSドライブ全体では、管理者スキャンでMFT方式を自動利用します。対象や取得状況に応じて理由を表示し、通常方式へ切り替えます。
-- スキャン中も取得済みの情報を3方式で表示。選択・階層移動・展開・容量基準・表示方式・階層数・空き領域のON/OFF・場所を開く・中止を操作できます。削除はスキャン終了後に利用できます。
+- スキャン中も取得済みの情報を3方式で表示。選択・階層移動・展開・容量基準・表示方式・階層数・空き領域のON/OFF・場所を開く・中止を操作できます。計測中に容量基準を変えると、図・一覧・選択中の容量が一緒に切り替わります。
 - 正常に取得できた項目は「走査済」、除外や失敗は「リンク除外 ○件 · 取得不可 ○件」のように表示します。
 - 「システム・未分類」を選ぶと、取得できたシステム領域の内訳と説明を右側に表示します。
 - エクスプローラーで開く、パスをコピー、ファイル・フォルダー1件を「ゴミ箱へ」「完全に削除」。フォルダーは配下も対象とし、パス・容量・件数を確認してから実行します。
 
+スキャン中や失敗後、「前回の結果」と表示されている間は削除できません。対象を確認して再スキャンしてください。ファイルやフォルダー内のファイルは、サイズが同じでもスキャン時から更新日時が変わっていれば削除を中止します。
+
 完全削除はごみ箱から戻せません。一括削除、スキャン起点やドライブ自体の削除には対応しません。フォルダーの配下にあるジャンクション等は参照先に入らず、リンク自体だけを対象にします。途中失敗で一部が削除済みの場合は再スキャンを案内します。
 
-スキャンはメタデータを調べ、読めない場所・未走査・リンクの除外を区別します。管理者でも全項目を読めるとは限りません。スキャン後の外部変更は、再スキャンで取得します。HDDや別PCでの速度改善率は未検証です。
+スキャンはメタデータを調べ、読めない場所・未走査・リンクの除外を区別します。管理者でも全項目を読めるとは限りません。ジャンクションなどを経由するパスは、参照先を直接指定してください。スキャン後の外部変更は、再スキャンで取得します。HDDや別PCでの速度改善率は未検証です。
 
 ## 設定と更新
 
 v0.3.10から、表示方式・容量基準・ダブルクリック操作などの設定を起動用EXEの隣の`UserData\DiskUsageMapR.settings.json`に保存します。
 
 - **v0.3.9以前からの更新**　旧保存先のデータはそのまま残ります。自動移行は行わず、初期状態で起動します。
-- **v0.3.10の設定を引き継ぐ場合**　アプリを終了し、`UserData` をフォルダーごと新しいEXEの隣にコピーしてください。
+- **v0.3.10以降の設定を引き継ぐ場合**　アプリを終了し、`UserData` をフォルダーごと新しいEXEの隣にコピーしてください。
 
 ## 3つの表示方式
 
@@ -74,7 +76,7 @@ v0.3.10から、表示方式・容量基準・ダブルクリック操作など�
 - 共有先頭で全体容量を取得できる場合は、ユーザーの容量制限を含む「共有先使用量（参考）」です。共有先のマップには空き枠・システム残差を作りません。
 - 共有先の削除は「完全に削除」のみです。他の利用者にも影響し、Windowsのごみ箱には入りません。NAS側のごみ箱やスナップショット等はサーバー設定に従います。リンクを含むフォルダーや、操作前の確認ができない対象は拒否します。
 - スキャンが応答しない場合は、中止要求後に走査を終了し、受信済みの結果を残します。
-- 失敗時は、書き込み可能ならEXE横の `DiskUsageMapR.last-scan-error.txt` に開始方法・対象パス・版・エラー詳細を記録します。自動送信しません。
+- 失敗時は、書き込み可能ならEXE横の `UserData\DiskUsageMapR.last-scan-error.txt` に開始方法・対象パス・版・エラー詳細を記録します。自動送信しません。
 
 Windows SMB共有で検査しています。実NAS、Samba固有の挙動、DFS、WebDAV、NFS、別ユーザー認証は未検証です。サーバーが返す割り当て量は、NAS内部の圧縮・重複排除・RAID等を反映した実消費量とは限りません。
 
@@ -103,7 +105,7 @@ OneDrive実環境では読み取り専用のスキャンを確認しています
 
 このリポジトリでは配布物と利用案内を公開しています。
 
-- 本体は `DiskUsageMapR-v0.3.11.zip` です。
+- 本体は `DiskUsageMapR-v0.3.12.zip` です。
 - 同じ名前に `.sha256.txt` を付けたファイルで [SHA-256を照合](DOWNLOAD.md) できます。
 - GitHubが自動生成する **「Source code (zip)」「Source code (tar.gz)」は、この公開資料リポジトリの内容**です。アプリ本体やアプリのソースコードではありません。
 
